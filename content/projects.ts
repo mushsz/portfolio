@@ -6,47 +6,50 @@ export type ProjectLink = {
 
 export type Project = {
   title: string;
-  // Small caption above the title.
+  // Small caption next to the title.
   label?: string;
   description: string;
-  // Tags appear once you list the technologies.
-  stack: string[];
   links: ProjectLink[];
-  // A real screenshot (put the file in public/work/). Without one, a coded mockup is shown.
-  image?: { src: string; alt: string };
-  mockup: "market" | "landing";
+  // Put the file in public/work/. Use `caption` to say when the picture is an illustration, not the real screen.
+  image?: { src: string; alt: string; caption?: string };
 };
 
 export const featured = {
   title: "HOF Hub",
   href: "https://hofhub.app",
   description:
-    "Management platform for facial aesthetics clinics. Finance, scheduling, patient records, inventory, WhatsApp conversations and AI agents in one product.",
-  role: "AI-Assisted Fullstack Engineer at arcoHOF",
+    "Plataforma de gestão para clínicas de estética facial. Financeiro, agenda, prontuários, estoque, conversas no WhatsApp e agentes de IA em um só produto.",
+  role: "Desenvolvedor Fullstack assistido por IA na arcoHOF",
   contribution:
-    "I build features end to end — React interfaces, Node.js APIs and PostgreSQL data models — with AI-assisted workflows.",
-  stack: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma", "Redis", "LLM APIs"],
+    "Desenvolvo funcionalidades de ponta a ponta — interfaces em React, APIs em Node.js e modelos de dados em PostgreSQL — com fluxos de desenvolvimento assistidos por IA.",
+  stack: ["React", "TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma", "Redis", "APIs de LLM"],
   image: {
     src: "/work/hofhub-dashboard.webp",
-    alt: "HOF Hub dashboard with monthly revenue, expenses, today's schedule and the monthly goal",
+    alt: "Painel do HOF Hub com faturamento mensal, despesas, agenda do dia e meta do mês",
   },
 };
 
 export const projects: Project[] = [
   {
-    title: "AI Market Analysis",
-    label: "Client project",
-    description: "A website that uses AI to analyze the financial market, built and sold to a client.",
-    stack: [],
-    links: [{ label: "Live Demo", href: "" }],
-    mockup: "market",
+    title: "Análise de mercado com IA",
+    label: "Projeto para cliente",
+    description: "Site que usa IA para analisar o mercado financeiro, desenvolvido e vendido a um cliente.",
+    links: [{ label: "Ver demonstração", href: "" }],
+    // Replace with a real screenshot when it turns up: same path, drop the caption.
+    image: {
+      src: "/work/analise-mercado-ilustracao.webp",
+      alt: "Ilustração de um painel de análise do mercado financeiro que mostra só as três melhores oportunidades do momento, com gráficos de candles e o resumo da análise",
+      caption: "Imagem ilustrativa, com dados fictícios. Não é a tela real do projeto.",
+    },
   },
   {
-    title: "InovaHosp Landing Page",
-    label: "Client project",
-    description: "Landing page for InovaHosp, a company that sells hospital equipment.",
-    stack: [],
-    links: [{ label: "Live Site", href: "" }],
-    mockup: "landing",
+    title: "Landing page da InovaHosp",
+    label: "Projeto para cliente",
+    description: "Landing page da InovaHosp, empresa que vende equipamentos hospitalares.",
+    links: [{ label: "Ver site", href: "" }],
+    image: {
+      src: "/work/inovahosp-landing.webp",
+      alt: "Primeira tela da landing page da InovaHosp, com o título \"Equipe sua unidade de saúde com um único orçamento\", botões de orçamento e WhatsApp e a ilustração de um monitor multiparamétrico",
+    },
   },
 ];

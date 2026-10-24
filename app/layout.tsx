@@ -1,16 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Mona_Sans } from "next/font/google";
-import { Providers } from "@/components/providers";
+import { Mona_Sans } from "next/font/google";
 import { experience } from "@/content/experience";
 import { profile } from "@/content/profile";
 import "./globals.css";
 
-const mona = Mona_Sans({ subsets: ["latin"], axes: ["wdth"], variable: "--font-mona" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
+const mona = Mona_Sans({ subsets: ["latin"], variable: "--font-mona" });
 
-const title = "Matheus — AI-Assisted Fullstack Developer";
+const title = `${profile.name} — ${profile.role}`;
 const description =
-  "AI-Assisted Fullstack Developer building modern web applications, SaaS products and AI-powered solutions.";
+  "Desenvolvedor fullstack em Guaíba, RS. Aplicações web, recursos com IA e automações personalizadas.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.url),
@@ -24,15 +22,21 @@ export const metadata: Metadata = {
     siteName: profile.name,
     title,
     description,
-    locale: "en_US",
+    locale: "pt_BR",
   },
   twitter: { card: "summary_large_image", title, description },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0c",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0e11" },
+  ],
+  colorScheme: "light dark",
 };
+
+// Runs before the first paint: the saved choice wins, otherwise the system preference.
+const themeScript = `try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}`;
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -43,30 +47,24 @@ const personJsonLd = {
   homeLocation: { "@type": "Place", name: `${profile.city}, ${profile.country}` },
   worksFor: { "@type": "Organization", name: experience[0]?.company },
   sameAs: [profile.github, profile.linkedin],
-  knowsAbout: ["React", "TypeScript", "Next.js", "Node.js", "Python", "PostgreSQL", "LLM APIs", "RAG"],
+  knowsAbout: ["React", "TypeScript", "Next.js", "Node.js", "PostgreSQL", "APIs de LLM", "Automações personalizadas"],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      data-scroll-behavior="smooth"
-      className={`${mona.variable} ${jetbrains.variable}`}
-    >
+    // The theme script sets data-theme on <html> before React hydrates, hence suppressHydrationWarning.
+    <html lang="pt-BR" data-scroll-behavior="smooth" className={mona.variable} suppressHydrationWarning>
       <head>
-        {/* Scroll reveals start hidden; without JavaScript, show everything. */}
-        <noscript>
-          <style>{`[style*="opacity:0"],[style*="scale"]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="bg-canvas font-sans text-fg antialiased">
         <a
           href="#main"
-          className="sr-only rounded-full bg-fg px-4 py-2 text-sm font-medium text-canvas focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
+          className="sr-only rounded-lg bg-fg px-4 py-2 text-sm font-medium text-canvas focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50"
         >
-          Skip to content
+          Pular para o conteúdo
         </a>
-        <Providers>{children}</Providers>
+        {children}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

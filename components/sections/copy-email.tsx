@@ -20,11 +20,11 @@ export function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="grid size-11 place-items-center rounded-full border border-line-strong text-muted transition-colors duration-200 hover:border-subtle hover:bg-raised hover:text-fg"
+      className="grid size-11 place-items-center rounded-lg border border-line-strong text-muted transition-colors duration-200 hover:border-subtle hover:bg-raised hover:text-fg"
     >
-      {copied ? <Check aria-hidden="true" className="size-4 text-pass" /> : <Copy aria-hidden="true" className="size-4" />}
+      {copied ? <Check aria-hidden="true" className="size-4 text-fg" /> : <Copy aria-hidden="true" className="size-4" />}
       <span className="sr-only" aria-live="polite">
-        {copied ? "E-mail address copied" : "Copy e-mail address"}
+        {copied ? "Endereço de e-mail copiado" : "Copiar endereço de e-mail"}
       </span>
     </button>
   );

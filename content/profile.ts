@@ -1,13 +1,16 @@
 export const profile = {
   name: "Matheus Krigger Brum",
   shortName: "Matheus",
-  role: "AI-Assisted Fullstack Developer",
+  role: "Desenvolvedor Fullstack",
   city: "Guaíba",
-  country: "Brazil",
-  languages: ["Portuguese (native)", "English (advanced)"],
-  // Shown in the hero, the contact section and the social preview image.
-  // When you start looking for a role, change it to "Available for opportunities".
-  status: "Working on HOF Hub at arcoHOF",
+  country: "Brasil",
+  languages: ["Português (nativo)", "Inglês (avançado)"],
+  // Shown in the hero and in the social preview image.
+  status: "Desenvolvendo o HOF Hub na arcoHOF",
+  bio: [
+    "Sou desenvolvedor e aprendo entregando produtos reais.",
+    "Meu foco hoje é desenvolvimento fullstack, aplicações com IA e fluxos modernos de engenharia de software.",
+  ],
   email: "matheuskriggerbrum7@gmail.com",
   github: "https://github.com/mushsz",
   linkedin: "https://www.linkedin.com/in/matheus-krigger-brum/",

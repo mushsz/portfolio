@@ -1,66 +1,44 @@
-import { GitHubIcon } from "@/components/ui/brand-icons";
 import { ButtonLink } from "@/components/ui/button-link";
 import { profile } from "@/content/profile";
-import { CodeWindow } from "./code-window";
 
-// Above the fold, so the entrance runs on CSS (no wait for JavaScript) and the headline never starts hidden.
+const facts = [
+  { label: "Atuação", value: profile.role },
+  { label: "Agora", value: profile.status },
+  { label: "Local", value: `${profile.city}, ${profile.country}` },
+  { label: "Idiomas", value: profile.languages.join(", ") },
+];
+
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-[clamp(6rem,13vh,8.5rem)] pb-20 sm:pb-28">
-      <div className="wrap">
-        <p className="inline-flex animate-rise items-center gap-2.5 rounded-full border border-line py-1.5 pr-3.5 pl-3 type-label text-muted">
-          <span className="relative flex size-2">
-            <span className="absolute inset-0 animate-ping-soft rounded-full bg-pass" />
-            <span className="relative size-2 rounded-full bg-pass" />
-          </span>
-          {profile.status}
-        </p>
-
-        <h1 className="mt-8">
-          <span className="block animate-rise text-base font-medium text-fg [animation-delay:60ms] sm:text-lg">
-            {profile.name}
-            <span className="sr-only"> — </span>
-          </span>
-          <span className="type-display mt-3 block text-[length:clamp(2.55rem,min(9.6vw,13vh),8.5rem)]">
-            <span className="relative inline-block">
-              <span
-                aria-hidden="true"
-                className="absolute -inset-x-[0.05em] inset-y-[0.03em] animate-sweep bg-select [animation-delay:250ms]"
-              />
-              <span className="relative text-[#dce7ff]">AI-assisted</span>
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-[0.08em] -right-[0.12em] w-[0.055em] animate-caret bg-ai"
-              />
-            </span>
-            <span className="block">Fullstack</span>
-            <span className="block">developer.</span>
-          </span>
-        </h1>
-
-        <div className="mt-10 grid gap-14 sm:mt-12 lg:grid-cols-12 lg:gap-8">
-          <div className="animate-rise [animation-delay:160ms] lg:col-span-5">
-            <p className="max-w-md text-lg leading-relaxed text-muted">
-              I build modern web applications, SaaS products and AI-powered solutions using
-              AI-assisted development workflows.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="#work" variant="primary">
-                View My Work
-              </ButtonLink>
-              <ButtonLink href={profile.github} icon={<GitHubIcon className="size-4" />}>
-                GitHub
-              </ButtonLink>
-            </div>
-            <p className="mt-10 font-mono text-xs tracking-wide text-subtle">
-              React / TypeScript / Python / Node.js / AI
-            </p>
-          </div>
-
-          <div className="animate-rise [animation-delay:260ms] lg:col-span-6 lg:col-start-7">
-            <CodeWindow />
+    <section id="top" className="pt-36 pb-20 sm:pt-44 sm:pb-28">
+      <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-8">
+          <h1 className="max-w-[22ch] text-[length:clamp(2rem,4.3vw,3.25rem)] leading-[1.12] font-medium tracking-[-0.03em] text-balance">
+            <span className="sr-only">{profile.name}. </span>
+            Desenvolvedor fullstack. Crio sistemas web, recursos com IA e automações personalizadas.
+          </h1>
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-pretty text-muted">
+            Faço sites e sistemas por projeto e uso IA como ferramenta de trabalho, revisando e testando o que ela
+            produz.
+          </p>
+          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <ButtonLink href={`mailto:${profile.email}`} variant="primary">
+              Enviar e-mail
+            </ButtonLink>
+            <a href="#trabalhos" className="text-sm font-medium underline underline-offset-4 hover:text-muted">
+              Ver trabalhos
+            </a>
           </div>
         </div>
+
+        <dl className="grid gap-6 border-t border-line pt-8 text-sm lg:col-span-4 lg:self-end lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+          {facts.map((fact) => (
+            <div key={fact.label}>
+              <dt className="text-subtle">{fact.label}</dt>
+              <dd className="mt-1 text-base">{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

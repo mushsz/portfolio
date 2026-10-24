@@ -1,29 +1,61 @@
+import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/button-link";
-import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
-import { Tags } from "@/components/ui/tags";
 import { featured, projects } from "@/content/projects";
-import { ProjectCard } from "./project-card";
+
+const frame = "overflow-hidden rounded-lg border border-line-strong bg-surface";
 
 export function Work() {
   return (
-    <Section
-      id="work"
-      title="Selected work"
-      intro="A selection of products, experiments and applications I've built."
-    >
-      <Reveal>
-        <FeaturedProject />
-      </Reveal>
-      <ul className="mt-6 grid gap-6 md:grid-cols-2">
-        {projects.map((project, index) => (
-          <li key={project.title}>
-            <Reveal delay={(index % 2) * 0.08} className="h-full">
-              <ProjectCard project={project} />
-            </Reveal>
-          </li>
-        ))}
+    <Section id="trabalhos" title="Trabalhos selecionados">
+      <FeaturedProject />
+
+      <ul className="mt-20 border-t border-line">
+        {projects.map((project) => {
+          const links = project.links.filter((link) => link.href);
+          return (
+            <li key={project.title} className="border-b border-line">
+              <div className="grid gap-3 py-8 md:grid-cols-12 md:gap-8">
+                <h3 className="type-title text-lg md:col-span-4">{project.title}</h3>
+                <p className="leading-relaxed text-pretty text-muted md:col-span-5">{project.description}</p>
+                <div className="flex flex-col gap-2 text-sm md:col-span-3 md:items-end">
+                  {project.label && <p className="text-subtle">{project.label}</p>}
+                  {links.map((link) => (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-muted"
+                    >
+                      {link.label}
+                      <ArrowUpRight aria-hidden="true" className="size-3.5" />
+                      <span className="sr-only">de {project.title} (abre em nova aba)</span>
+                    </a>
+                  ))}
+                </div>
+                {project.image && (
+                  <figure className="mt-4 md:col-span-8 md:col-start-5 md:mt-2">
+                    <div className={frame}>
+                      <Image
+                        src={project.image.src}
+                        alt={project.image.alt}
+                        width={1600}
+                        height={900}
+                        sizes="(min-width: 1152px) 725px, 100vw"
+                        className="block h-auto w-full"
+                      />
+                    </div>
+                    {project.image.caption && (
+                      <figcaption className="mt-3 text-sm text-subtle">{project.image.caption}</figcaption>
+                    )}
+                  </figure>
+                )}
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </Section>
   );
@@ -32,57 +64,42 @@ export function Work() {
 function FeaturedProject() {
   const host = new URL(featured.href).host;
   return (
-    <article className="group relative overflow-hidden rounded-3xl border border-line bg-surface transition-colors duration-300 hover:border-line-strong">
-      <div className="grid lg:grid-cols-12">
-        <div className="relative z-10 flex flex-col p-7 sm:p-10 lg:col-span-5 lg:py-12">
-          <p className="flex items-center gap-3 type-label text-muted">
-            <span className="flex items-center gap-2 text-pass">
-              <span className="size-1.5 rounded-full bg-pass" />
-              Live
-            </span>
-            <span aria-hidden="true" className="h-3 w-px bg-line-strong" />
-            Featured product
-          </p>
-          <h3 className="mt-8 type-display text-[length:clamp(2.4rem,4.6vw,3.6rem)]">{featured.title}</h3>
-          <p className="mt-5 max-w-md leading-relaxed text-muted">{featured.description}</p>
-
-          <dl className="mt-8 grid gap-5 border-t border-line pt-8 text-sm">
-            <div>
-              <dt className="type-label text-subtle">Role</dt>
-              <dd className="mt-2 text-fg">{featured.role}</dd>
-            </div>
-            <div>
-              <dt className="type-label text-subtle">What I do</dt>
-              <dd className="mt-2 max-w-md leading-relaxed text-muted">{featured.contribution}</dd>
-            </div>
-          </dl>
-
-          <Tags items={featured.stack} className="mt-8" />
-          <div className="mt-10">
-            <ButtonLink href={featured.href}>Visit {host}</ButtonLink>
+    <article>
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
+        <div className="lg:col-span-6">
+          <p className="text-sm text-subtle">Produto no ar</p>
+          <h3 className="type-heading mt-3 text-[length:clamp(1.75rem,3.4vw,2.5rem)]">{featured.title}</h3>
+          <p className="mt-4 max-w-md leading-relaxed text-pretty text-muted">{featured.description}</p>
+          <div className="mt-8">
+            <ButtonLink href={featured.href}>Visitar {host}</ButtonLink>
           </div>
         </div>
 
-        <div className="relative px-5 sm:px-10 lg:col-span-7 lg:px-0">
-          <div className="transition-transform duration-700 ease-out-expo group-hover:-translate-y-2 lg:absolute lg:top-12 lg:left-0 lg:w-[128%]">
-            <div className="overflow-hidden rounded-t-xl border border-b-0 border-line-strong bg-raised shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)] lg:rounded-xl lg:border-b">
-              <div className="flex h-9 items-center gap-1.5 border-b border-line-strong px-3.5">
-                <span className="size-2 rounded-full bg-line-strong" />
-                <span className="size-2 rounded-full bg-line-strong" />
-                <span className="size-2 rounded-full bg-line-strong" />
-                <span className="ml-4 truncate font-mono text-[11px] text-subtle">{host}/dashboard</span>
-              </div>
-              <Image
-                src={featured.image.src}
-                alt={featured.image.alt}
-                width={1600}
-                height={900}
-                sizes="(min-width: 1024px) 900px, 100vw"
-                className="block h-auto w-full"
-              />
-            </div>
+        <dl className="grid gap-6 text-sm lg:col-span-5 lg:col-start-8">
+          <div>
+            <dt className="text-subtle">Função</dt>
+            <dd className="mt-1.5 text-base">{featured.role}</dd>
           </div>
-        </div>
+          <div>
+            <dt className="text-subtle">O que eu faço</dt>
+            <dd className="mt-1.5 text-base leading-relaxed text-pretty text-muted">{featured.contribution}</dd>
+          </div>
+          <div>
+            <dt className="text-subtle">Tecnologias</dt>
+            <dd className="mt-1.5 text-base leading-relaxed text-muted">{featured.stack.join(", ")}</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div className={`${frame} mt-12 sm:mt-14`}>
+        <Image
+          src={featured.image.src}
+          alt={featured.image.alt}
+          width={1600}
+          height={900}
+          sizes="(min-width: 1152px) 1088px, 100vw"
+          className="block h-auto w-full"
+        />
       </div>
     </article>
   );
