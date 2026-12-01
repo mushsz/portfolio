@@ -19,10 +19,10 @@ export const profile = {
   github: "https://github.com/mushsz",
   linkedin: "https://www.linkedin.com/in/matheus-krigger-brum/",
   // Public address of the site, used by SEO tags and social previews.
-  // On Vercel it is detected automatically; set NEXT_PUBLIC_SITE_URL to use a custom domain.
+  // On Vercel and Netlify it is detected automatically; set NEXT_PUBLIC_SITE_URL to use a custom domain.
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "http://localhost:3000"),
+      : (process.env.NETLIFY && process.env.URL) || "http://localhost:3000"),
 };

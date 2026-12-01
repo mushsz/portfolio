@@ -31,7 +31,7 @@ Everything that changes over time lives in `content/` — no component needs to 
 
 See `.env.example`.
 
-- `NEXT_PUBLIC_SITE_URL` — your domain, used by SEO tags and social previews. Detected automatically on Vercel.
+- `NEXT_PUBLIC_SITE_URL` — your domain, used by SEO tags and social previews. Detected automatically on Vercel and Netlify.
 
 ## Deploy
 
