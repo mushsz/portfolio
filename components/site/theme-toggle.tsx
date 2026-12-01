@@ -20,10 +20,10 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-label="Alternar entre tema claro e escuro"
-      className={`grid size-10 place-items-center rounded-lg text-muted transition-colors duration-200 hover:text-fg ${className}`}
+      className={`grid size-9 place-items-center rounded-full border border-line text-muted transition-colors duration-150 hover:border-line-strong hover:text-fg ${className}`}
     >
-      <Moon aria-hidden="true" className="size-[18px] dark:hidden" />
-      <Sun aria-hidden="true" className="hidden size-[18px] dark:block" />
+      <Moon aria-hidden="true" className="size-4 dark:hidden" />
+      <Sun aria-hidden="true" className="hidden size-4 dark:block" />
     </button>
   );
 }

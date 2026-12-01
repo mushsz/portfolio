@@ -5,11 +5,15 @@ export const profile = {
   city: "Guaíba",
   country: "Brasil",
   languages: ["Português (nativo)", "Inglês (avançado)"],
-  // Shown in the hero and in the social preview image.
-  status: "Desenvolvendo o HOF Hub na arcoHOF",
+  // Hero headline and the paragraph under it.
+  headline: "Construo sistemas web de ponta a ponta.",
+  intro:
+    "Hoje desenvolvo o HOF Hub, SaaS de gestão para clínicas de estética, na arcoHOF. Também crio sistemas e automações pela Aureon Studio, minha empresa.",
+  // Shown in the social preview image.
+  status: "HOF Hub · arcoHOF",
   bio: [
-    "Sou desenvolvedor e aprendo entregando produtos reais.",
-    "Meu foco hoje é desenvolvimento fullstack, aplicações com IA e fluxos modernos de engenharia de software.",
+    "Desenvolvedor fullstack com foco em produtos web e aplicações de IA. Atuo no desenvolvimento do HOF Hub, na arcoHOF, e em projetos de automação pela Aureon Studio, empresa própria.",
+    "Utilizo IA como ferramenta de desenvolvimento, sempre com revisão de código, testes automatizados e validação em ambiente de homologação antes da produção.",
   ],
   email: "matheuskriggerbrum7@gmail.com",
   github: "https://github.com/mushsz",

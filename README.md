@@ -17,13 +17,13 @@ Everything that changes over time lives in `content/` — no component needs to 
 
 | File | What it holds |
 | --- | --- |
-| `content/profile.ts` | Name, role, status line, bio, location, languages, e-mail, GitHub and LinkedIn |
-| `content/projects.ts` | Featured product (HOF Hub) and the client projects: text, links, screenshot |
+| `content/profile.ts` | Name, role, hero headline and intro, status line, bio, location, languages, e-mail, GitHub and LinkedIn |
+| `content/projects.ts` | All projects, HOF Hub first: text, stack, links, screenshot (the first four with a screenshot also float in the hero) |
 | `content/services.ts` | The "O que eu faço" cards and the line about working with AI |
 | `content/experience.ts` | Experience entries (newest first) and education |
 | `content/stack.ts` | Technologies, grouped |
 
-- **Screenshots:** put the image in `public/work/` and point `featured.image` to it.
+- **Screenshots:** put the image (1600x900) in `public/work/` and point the project's `image` to it. Projects without one show their stack instead.
 - **Project links:** a link with an empty `href` stays hidden until you fill it in.
 - **Automations:** the third card in `content/services.ts` is generic on purpose — replace it with what was actually delivered.
 

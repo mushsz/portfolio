@@ -5,25 +5,18 @@ type Props = {
   children: React.ReactNode;
 };
 
-// Every content section shares this frame: hairline on top, heading, optional intro.
+// Every content section shares this frame: large heading, optional intro on the right, content below.
 export function Section({ id, title, intro, children }: Props) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="border-t border-line py-20 sm:py-24">
+    <section id={id} aria-labelledby={`${id}-title`} className="py-24 sm:py-32">
       <div className="wrap">
-        <div className="grid gap-4 lg:grid-cols-12 lg:items-end lg:gap-8">
-          <h2
-            id={`${id}-title`}
-            className="type-heading text-[length:clamp(1.75rem,3vw,2.25rem)] lg:col-span-6"
-          >
+        <div className="reveal flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+          <h2 id={`${id}-title`} className="type-heading text-[length:clamp(2.25rem,4.4vw,3.5rem)]">
             {title}
           </h2>
-          {intro && (
-            <p className="max-w-md leading-relaxed text-pretty text-muted lg:col-span-5 lg:col-start-8">
-              {intro}
-            </p>
-          )}
+          {intro && <p className="max-w-md leading-relaxed text-pretty text-muted">{intro}</p>}
         </div>
-        <div className="mt-12 sm:mt-14">{children}</div>
+        <div className="mt-12 sm:mt-16">{children}</div>
       </div>
     </section>
   );

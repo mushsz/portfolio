@@ -6,8 +6,9 @@ import { profile } from "@/content/profile";
 import { ThemeToggle } from "./theme-toggle";
 
 const links = [
-  { href: "#trabalhos", label: "Trabalhos" },
-  { href: "#servicos", label: "O que eu faço" },
+  { href: "#trabalhos", label: "Projetos" },
+  { href: "#experiencia", label: "Experiência" },
+  { href: "#servicos", label: "Serviços" },
   { href: "#sobre", label: "Sobre" },
   { href: "#contato", label: "Contato" },
 ];
@@ -33,23 +34,23 @@ export function Navbar() {
   const surface = open
     ? "border-line bg-canvas"
     : scrolled
-      ? "border-line bg-canvas/85 backdrop-blur-lg"
+      ? "border-line bg-canvas/80 backdrop-blur-md"
       : "border-transparent";
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-300 ${surface}`}
+      className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color] duration-100 ${surface}`}
     >
       <nav aria-label="Principal" className="wrap flex h-16 items-center justify-between">
-        <a href="#top" className="type-title text-[15px]">
+        <a href="#top" className="type-title text-base">
           {profile.name}
         </a>
 
         <div className="flex items-center gap-1 md:gap-7">
-          <ul className="hidden items-center gap-8 text-sm text-muted md:flex">
+          <ul className="hidden items-center gap-7 text-[15px] text-muted md:flex">
             {links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="transition-colors duration-200 hover:text-fg">
+                <a href={link.href} className="transition-colors duration-100 hover:text-fg">
                   {link.label}
                 </a>
               </li>
@@ -64,7 +65,7 @@ export function Navbar() {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Fechar menu" : "Abrir menu"}
-            className="-mr-2 grid size-10 place-items-center rounded-lg text-fg md:hidden"
+            className="-mr-2 grid size-10 place-items-center rounded text-fg md:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>

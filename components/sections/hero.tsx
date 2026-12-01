@@ -1,44 +1,30 @@
 import { ButtonLink } from "@/components/ui/button-link";
 import { profile } from "@/content/profile";
-
-const facts = [
-  { label: "Atuação", value: profile.role },
-  { label: "Agora", value: profile.status },
-  { label: "Local", value: `${profile.city}, ${profile.country}` },
-  { label: "Idiomas", value: profile.languages.join(", ") },
-];
+import { Showcase } from "./showcase";
 
 export function Hero() {
   return (
-    <section id="top" className="pt-36 pb-20 sm:pt-44 sm:pb-28">
-      <div className="wrap grid gap-14 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-8">
-          <h1 className="max-w-[22ch] text-[length:clamp(2rem,4.3vw,3.25rem)] leading-[1.12] font-medium tracking-[-0.03em] text-balance">
-            <span className="sr-only">{profile.name}. </span>
-            Desenvolvedor fullstack. Crio sistemas web, recursos com IA e automações personalizadas.
-          </h1>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-pretty text-muted">
-            Faço sites e sistemas por projeto e uso IA como ferramenta de trabalho, revisando e testando o que ela
-            produz.
+    <section id="top" className="flex min-h-svh items-center overflow-clip pt-28 pb-16 lg:pt-24">
+      <div className="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-6">
+          <p className="text-[15px] text-muted">
+            {profile.role} · {profile.city}, {profile.country}
           </p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <ButtonLink href={`mailto:${profile.email}`} variant="primary">
-              Enviar e-mail
+          <h1 className="type-heading mt-5 text-[length:clamp(2.75rem,5vw,4.25rem)] leading-[0.98]">
+            {profile.headline}
+          </h1>
+          <p className="mt-7 max-w-[30em] text-lg leading-relaxed text-pretty text-muted">{profile.intro}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <ButtonLink href="#trabalhos" variant="primary">
+              Ver projetos
             </ButtonLink>
-            <a href="#trabalhos" className="text-sm font-medium underline underline-offset-4 hover:text-muted">
-              Ver trabalhos
-            </a>
+            <ButtonLink href="#contato">Contato</ButtonLink>
           </div>
         </div>
 
-        <dl className="grid gap-6 border-t border-line pt-8 text-sm lg:col-span-4 lg:self-end lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-          {facts.map((fact) => (
-            <div key={fact.label}>
-              <dt className="text-subtle">{fact.label}</dt>
-              <dd className="mt-1 text-base">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="lg:col-span-6">
+          <Showcase />
+        </div>
       </div>
     </section>
   );

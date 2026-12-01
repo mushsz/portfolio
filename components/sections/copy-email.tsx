@@ -2,9 +2,11 @@
 
 import { Check, Copy } from "lucide-react";
 import { useState } from "react";
+import { useMagnetic } from "@/components/ui/magnetic";
 
 export function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
+  const magnetic = useMagnetic<HTMLButtonElement>();
 
   const copy = async () => {
     try {
@@ -20,9 +22,10 @@ export function CopyEmail({ email }: { email: string }) {
     <button
       type="button"
       onClick={copy}
-      className="grid size-11 place-items-center rounded-lg border border-line-strong text-muted transition-colors duration-200 hover:border-subtle hover:bg-raised hover:text-fg"
+      {...magnetic}
+      className="magnetic grid size-12 place-items-center rounded-full border border-current/30 opacity-80 hover:opacity-100"
     >
-      {copied ? <Check aria-hidden="true" className="size-4 text-fg" /> : <Copy aria-hidden="true" className="size-4" />}
+      {copied ? <Check aria-hidden="true" className="size-4" /> : <Copy aria-hidden="true" className="size-4" />}
       <span className="sr-only" aria-live="polite">
         {copied ? "Endereço de e-mail copiado" : "Copiar endereço de e-mail"}
       </span>

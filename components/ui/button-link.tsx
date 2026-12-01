@@ -1,24 +1,31 @@
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
+import { useMagnetic } from "./magnetic";
 
 type Props = {
   href: string;
   children: React.ReactNode;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "inverse";
   className?: string;
 };
 
+// Pill buttons: solid ink for the main action, outlined for the rest, inverse on dark blocks.
 const variants = {
-  primary: "bg-fg text-canvas hover:bg-fg/85",
-  secondary: "border border-line-strong text-fg hover:bg-raised",
+  primary: "border-fg bg-fg text-canvas hover:opacity-90",
+  secondary: "border-line-strong text-fg hover:border-fg",
+  inverse: "border-canvas bg-canvas text-fg hover:opacity-90",
 };
 
 export function ButtonLink({ href, children, variant = "secondary", className = "" }: Props) {
   const external = href.startsWith("http");
+  const magnetic = useMagnetic<HTMLAnchorElement>();
   return (
     <a
       href={href}
       {...(external && { target: "_blank", rel: "noreferrer" })}
-      className={`inline-flex h-11 items-center gap-2 rounded-lg px-5 text-sm font-medium transition-colors duration-200 ${variants[variant]} ${className}`}
+      {...magnetic}
+      className={`magnetic inline-flex h-12 items-center gap-2 rounded-full border px-6 text-[15px] font-medium ${variants[variant]} ${className}`}
     >
       {children}
       {external && (

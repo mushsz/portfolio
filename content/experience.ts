@@ -1,24 +1,37 @@
-// Newest first. `company` is optional; `current` shows the green dot.
+// Newest first. `company` is optional.
+// Keep arcoHOF first: app/layout.tsx uses experience[0].company in the SEO data.
 export const experience: {
   role: string;
   company?: string;
   period: string;
-  current?: boolean;
-  description: string;
+  highlights: string[];
 }[] = [
   {
     role: "Desenvolvedor Fullstack assistido por IA",
     company: "arcoHOF",
-    period: "2026 — Atual",
-    current: true,
-    description:
-      "Desenvolvo e aprimoro o HOF Hub, plataforma de gestão para clínicas de estética facial, com tecnologias web modernas e fluxos de desenvolvimento assistidos por IA.",
+    period: "2026 — atual",
+    highlights: [
+      "Desenvolvimento de funcionalidades de ponta a ponta no HOF Hub, SaaS de gestão para clínicas de estética facial: telas em React, APIs em Node.js e modelagem de dados em PostgreSQL.",
+      "QA funcional da plataforma, com entregas por merge request revisado no GitLab e homologação em staging antes de cada publicação.",
+    ],
+  },
+  {
+    role: "Automação e sistemas sob medida",
+    company: "Aureon Studio · empresa própria",
+    period: "2026 — atual",
+    highlights: [
+      "Motor de prospecção serverless em Cloudflare Workers e D1, com fila persistente, integração OAuth com Gmail e Google Agenda e 68 testes automatizados.",
+      "CotaTech, ferramenta de cotação para fornecedores que compara ofertas de mercado com compras públicas reais e gera o orçamento em PDF.",
+    ],
   },
   {
     role: "Desenvolvedor Web",
-    period: "Freelance",
-    description:
-      "Desenvolvi e vendi um site que analisa o mercado financeiro com IA e uma landing page para a InovaHosp, empresa que vende equipamentos hospitalares.",
+    company: "Freelance",
+    period: "Projetos avulsos",
+    highlights: [
+      "Plataforma de análise do mercado financeiro com IA, desenvolvida sob demanda e comercializada a um cliente.",
+      "Landing page institucional da InovaHosp, fornecedora de equipamentos hospitalares.",
+    ],
   },
 ];
 

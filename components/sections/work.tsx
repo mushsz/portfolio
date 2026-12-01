@@ -1,106 +1,84 @@
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
-import { ButtonLink } from "@/components/ui/button-link";
 import { Section } from "@/components/ui/section";
-import { featured, projects } from "@/content/projects";
-
-const frame = "overflow-hidden rounded-lg border border-line-strong bg-surface";
+import { Tilt } from "@/components/ui/tilt";
+import { projects, type Project } from "@/content/projects";
 
 export function Work() {
   return (
-    <Section id="trabalhos" title="Trabalhos selecionados">
-      <FeaturedProject />
-
-      <ul className="mt-20 border-t border-line">
-        {projects.map((project) => {
-          const links = project.links.filter((link) => link.href);
-          return (
-            <li key={project.title} className="border-b border-line">
-              <div className="grid gap-3 py-8 md:grid-cols-12 md:gap-8">
-                <h3 className="type-title text-lg md:col-span-4">{project.title}</h3>
-                <p className="leading-relaxed text-pretty text-muted md:col-span-5">{project.description}</p>
-                <div className="flex flex-col gap-2 text-sm md:col-span-3 md:items-end">
-                  {project.label && <p className="text-subtle">{project.label}</p>}
-                  {links.map((link) => (
-                    <a
-                      key={link.label}
-                      href={link.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1 underline underline-offset-4 hover:text-muted"
-                    >
-                      {link.label}
-                      <ArrowUpRight aria-hidden="true" className="size-3.5" />
-                      <span className="sr-only">de {project.title} (abre em nova aba)</span>
-                    </a>
-                  ))}
-                </div>
-                {project.image && (
-                  <figure className="mt-4 md:col-span-8 md:col-start-5 md:mt-2">
-                    <div className={frame}>
-                      <Image
-                        src={project.image.src}
-                        alt={project.image.alt}
-                        width={1600}
-                        height={900}
-                        sizes="(min-width: 1152px) 725px, 100vw"
-                        className="block h-auto w-full"
-                      />
-                    </div>
-                    {project.image.caption && (
-                      <figcaption className="mt-3 text-sm text-subtle">{project.image.caption}</figcaption>
-                    )}
-                  </figure>
-                )}
-              </div>
-            </li>
-          );
-        })}
+    <Section
+      id="trabalhos"
+      title="Projetos"
+      intro="Produto em produção, projetos para clientes e projetos autorais."
+    >
+      {/* On two columns, each card swings in from its own side. */}
+      <ul className="grid gap-x-7 gap-y-16 md:grid-cols-2 md:[&>li:nth-child(odd)]:[--reveal-ry:16deg] md:[&>li:nth-child(even)]:[--reveal-ry:-16deg]">
+        {projects.map((project) => (
+          <ProjectCard key={project.title} project={project} />
+        ))}
       </ul>
     </Section>
   );
 }
 
-function FeaturedProject() {
-  const host = new URL(featured.href).host;
+function ProjectCard({ project }: { project: Project }) {
+  const links = project.links.filter((link) => link.href);
   return (
-    <article>
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
-        <div className="lg:col-span-6">
-          <p className="text-sm text-subtle">Produto no ar</p>
-          <h3 className="type-heading mt-3 text-[length:clamp(1.75rem,3.4vw,2.5rem)]">{featured.title}</h3>
-          <p className="mt-4 max-w-md leading-relaxed text-pretty text-muted">{featured.description}</p>
-          <div className="mt-8">
-            <ButtonLink href={featured.href}>Visitar {host}</ButtonLink>
+    <li className="group reveal">
+      {/* The frame leans toward the pointer; the screenshot (or stack panel) floats above it. */}
+      <Tilt className="relative aspect-[16/11] rounded-2xl bg-raised" max={5}>
+        {project.image ? (
+          <div className="lift absolute inset-x-[7%] top-[9%] overflow-hidden rounded-[10px] shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_24px_50px_-24px_rgb(0_0_0/0.45)]">
+            <Image
+              src={project.image.src}
+              alt={project.image.alt}
+              width={1600}
+              height={900}
+              sizes="(min-width: 1200px) 480px, (min-width: 768px) 42vw, 86vw"
+              className="block h-auto w-full"
+            />
           </div>
+        ) : (
+          project.stack && (
+            <div className="lift absolute inset-x-[7%] top-[9%] bottom-[9%] flex flex-col rounded-[10px] bg-surface p-6 shadow-[0_0_0_1px_rgb(0_0_0/0.06),0_24px_50px_-24px_rgb(0_0_0/0.35)] sm:p-8">
+              <p className="text-sm text-subtle">Construído com</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {project.stack.map((item) => (
+                  <li key={item} className="rounded-full border border-line px-3 py-1 text-sm">
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-auto text-sm text-subtle">Prints reais em breve.</p>
+            </div>
+          )
+        )}
+      </Tilt>
+
+      <h3 className="type-title mt-6 text-2xl">{project.title}</h3>
+      <p className="mt-1 text-[15px] text-subtle">{project.label}</p>
+      <p className="mt-3 leading-relaxed text-pretty">{project.description}</p>
+      {project.image && project.stack && (
+        <p className="mt-3 text-sm leading-relaxed text-muted">{project.stack.join(" · ")}</p>
+      )}
+      {project.image?.caption && <p className="mt-2 text-[13px] text-subtle">{project.image.caption}</p>}
+      {links.length > 0 && (
+        <div className="mt-4 flex flex-wrap gap-5">
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1 text-[15px] font-medium underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-fg"
+            >
+              {link.label}
+              <ArrowUpRight aria-hidden="true" className="size-4" />
+              <span className="sr-only">de {project.title} (abre em nova aba)</span>
+            </a>
+          ))}
         </div>
-
-        <dl className="grid gap-6 text-sm lg:col-span-5 lg:col-start-8">
-          <div>
-            <dt className="text-subtle">Função</dt>
-            <dd className="mt-1.5 text-base">{featured.role}</dd>
-          </div>
-          <div>
-            <dt className="text-subtle">O que eu faço</dt>
-            <dd className="mt-1.5 text-base leading-relaxed text-pretty text-muted">{featured.contribution}</dd>
-          </div>
-          <div>
-            <dt className="text-subtle">Tecnologias</dt>
-            <dd className="mt-1.5 text-base leading-relaxed text-muted">{featured.stack.join(", ")}</dd>
-          </div>
-        </dl>
-      </div>
-
-      <div className={`${frame} mt-12 sm:mt-14`}>
-        <Image
-          src={featured.image.src}
-          alt={featured.image.alt}
-          width={1600}
-          height={900}
-          sizes="(min-width: 1152px) 1088px, 100vw"
-          className="block h-auto w-full"
-        />
-      </div>
-    </article>
+      )}
+    </li>
   );
 }

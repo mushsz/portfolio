@@ -1,18 +1,18 @@
 export const approach =
-  "Uso IA como ferramenta de desenvolvimento para ganhar velocidade, revisando e testando o que ela produz.";
+  "IA integrada ao processo de desenvolvimento para ganhar velocidade, com revisão, testes e validação de tudo o que é entregue.";
 
 export const services = [
   {
     title: "Aplicações web",
-    text: "Interfaces em React e Next.js, APIs em Node.js e modelagem de dados em PostgreSQL. Do desenho à publicação.",
+    text: "Interfaces em React e Next.js, APIs em Node.js e modelagem de dados em PostgreSQL, da especificação à publicação.",
   },
   {
-    title: "Recursos com IA",
-    text: "Integração de modelos de linguagem (LLMs) e agentes de IA a produtos reais, como no HOF Hub.",
+    title: "Integração de IA",
+    text: "Integração de modelos de linguagem (LLMs) e agentes de IA a produtos em produção, como no HOF Hub.",
   },
   {
     // Kept generic on purpose: replace with the kinds of automation actually delivered.
-    title: "Automações personalizadas",
-    text: "Automações sob medida para a rotina de cada negócio, para reduzir trabalho manual e repetitivo.",
+    title: "Automação de processos",
+    text: "Análise da operação, identificação dos processos de maior custo e implementação de automações sob medida.",
   },
 ];
