@@ -1,9 +1,23 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
+import { useLayoutEffect } from "react";
 
 // The theme lives on <html data-theme>, so the icon swaps through CSS and no React state is needed.
 export function ThemeToggle({ className = "" }: { className?: string }) {
+  // Netlify's free badge breaks hydration, and React then rebuilds <html> without data-theme: put the saved theme back.
+  useLayoutEffect(() => {
+    const root = document.documentElement;
+    if (root.dataset.theme) return;
+    let saved: string | null = null;
+    try {
+      saved = localStorage.getItem("theme");
+    } catch {
+      // Storage blocked: stay on light.
+    }
+    root.dataset.theme = saved === "dark" ? "dark" : "light";
+  }, []);
+
   const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
