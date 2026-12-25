@@ -4,10 +4,29 @@ import { Moon, Sun } from "lucide-react";
 
 // The theme lives on <html data-theme>, so the icon swaps through CSS and no React state is needed.
 export function ThemeToggle({ className = "" }: { className?: string }) {
-  const toggle = () => {
+  const toggle = (event: React.MouseEvent<HTMLButtonElement>) => {
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
+    const apply = () => {
+      root.dataset.theme = next;
+    };
+
+    // The new theme opens as a circle from the button (theme-reveal in globals.css); otherwise it just switches.
+    if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const box = event.currentTarget.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      root.style.setProperty("--reveal-x", `${x}px`);
+      root.style.setProperty("--reveal-y", `${y}px`);
+      root.style.setProperty(
+        "--reveal-r",
+        `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`,
+      );
+      document.startViewTransition(apply);
+    } else {
+      apply();
+    }
+
     try {
       localStorage.setItem("theme", next);
     } catch {
