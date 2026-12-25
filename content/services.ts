@@ -4,15 +4,14 @@ export const approach =
 export const services = [
   {
     title: "Aplicações web",
-    text: "Interfaces em React e Next.js, APIs em Node.js e modelagem de dados em PostgreSQL, da especificação à publicação.",
+    text: "CRM, controle de pedidos e estoque, ordens de serviço, painéis de gestão, sites e landing pages. Em React, Node.js e PostgreSQL, da especificação à publicação.",
   },
   {
     title: "Integração de IA",
-    text: "Integração de modelos de linguagem (LLMs) e agentes de IA a produtos em produção, como no HOF Hub.",
+    text: "Atendimento e qualificação de clientes, consulta a dados em linguagem natural e relatórios, com regras claras de quando a IA passa para uma pessoa.",
   },
   {
-    // Kept generic on purpose: replace with the kinds of automation actually delivered.
     title: "Automação de processos",
-    text: "Análise da operação, identificação dos processos de maior custo e implementação de automações sob medida.",
+    text: "Prospecção, cotação, orçamento em PDF e integração com Gmail e Google Agenda. Primeiro entendo o processo, depois automatizo o que mais consome tempo.",
   },
 ];

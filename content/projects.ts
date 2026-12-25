@@ -31,17 +31,16 @@ export const projects: Project[] = [
     },
   },
   {
-    title: "LifeOS",
-    label: "Projeto autoral · em desenvolvimento",
+    title: "CotaTech",
+    label: "Aureon Studio",
     description:
-      "Plataforma pessoal instalável (PWA) que junta finanças, agenda, hábitos, treinos, estudos e metas, com um assistente de IA que só grava depois de confirmar. 28 tabelas e 120 testes automatizados, incluindo ponta a ponta com Playwright.",
-    stack: ["React 19", "Vite", "Express 5", "Zod", "Prisma", "PostgreSQL", "Playwright"],
+      "Ferramenta de cotação para fornecedores: busca ofertas, compara com compras públicas reais do Compras.gov.br, calcula margem, impostos e frete e gera o orçamento em PDF e texto de WhatsApp.",
+    stack: ["Node.js", "Dados abertos do governo", "SerpAPI", "Geração de PDF"],
     links: [],
-    // Real app, demo account (fictitious data), sidebar cropped out.
     image: {
-      src: "/work/lifeos-dinheiro.webp",
-      alt: "Tela Dinheiro do LifeOS: saldo atual e projetado, gráfico da projeção até janeiro, receitas e despesas do mês e o resultado",
-      caption: "Tela real da conta de demonstração, com dados fictícios.",
+      src: "/work/cotatech-orcamento.webp",
+      alt: "Tela de orçamento da CotaTech: itens com fornecedor, quantidade, custo, margem e preço, e os painéis de documento e cliente",
+      caption: "Tela real, rodando local com dados fictícios.",
     },
   },
   {
@@ -71,6 +70,32 @@ export const projects: Project[] = [
     },
   },
   {
+    title: "Pensou?",
+    label: "Aureon Studio · diagnóstico no ar",
+    description:
+      "Diagnóstico online por etapas que mostra à empresa quanto ela tem em orçamentos sem resposta. Guarda o contato, indica quem parou no meio e leva a conversa para o WhatsApp.",
+    stack: ["HTML", "CSS", "JavaScript", "Cloudflare", "D1 (SQLite)"],
+    links: [{ label: "Fazer o diagnóstico", href: "https://pensou.hyveapp.com.br" }],
+    image: {
+      src: "/work/pensou-diagnostico.webp",
+      alt: "Primeira tela do diagnóstico do Pensou?, sobre orçamentos sem resposta",
+    },
+  },
+  {
+    title: "LifeOS",
+    label: "Projeto autoral · em desenvolvimento",
+    description:
+      "Plataforma pessoal instalável (PWA) que junta finanças, agenda, hábitos, treinos, estudos e metas, com um assistente de IA que só grava depois de confirmar. 28 tabelas e 120 testes automatizados, incluindo ponta a ponta com Playwright.",
+    stack: ["React 19", "Vite", "Express 5", "Zod", "Prisma", "PostgreSQL", "Playwright"],
+    links: [],
+    // Real app, demo account (fictitious data), sidebar cropped out.
+    image: {
+      src: "/work/lifeos-dinheiro.webp",
+      alt: "Tela Dinheiro do LifeOS: saldo atual e projetado, gráfico da projeção até janeiro, receitas e despesas do mês e o resultado",
+      caption: "Tela real da conta de demonstração, com dados fictícios.",
+    },
+  },
+  {
     title: "Análise de mercado com IA",
     label: "Projeto para cliente · vendido",
     description: "Plataforma web que aplica IA à análise do mercado financeiro, desenvolvida sob demanda e comercializada a um cliente.",
@@ -80,19 +105,6 @@ export const projects: Project[] = [
       src: "/work/analise-mercado-ilustracao.webp",
       alt: "Ilustração de um painel de análise do mercado financeiro que mostra só as três melhores oportunidades do momento, com gráficos de candles e o resumo da análise",
       caption: "Imagem ilustrativa, com dados fictícios. Não é a tela real do projeto.",
-    },
-  },
-  {
-    title: "CotaTech",
-    label: "Aureon Studio",
-    description:
-      "Ferramenta de cotação para fornecedores: busca ofertas, compara com compras públicas reais do Compras.gov.br, calcula margem, impostos e frete e gera o orçamento em PDF e texto de WhatsApp.",
-    stack: ["Node.js", "Dados abertos do governo", "SerpAPI", "Geração de PDF"],
-    links: [],
-    image: {
-      src: "/work/cotatech-orcamento.webp",
-      alt: "Tela de orçamento da CotaTech: itens com fornecedor, quantidade, custo, margem e preço, e os painéis de documento e cliente",
-      caption: "Tela real, rodando local com dados fictícios.",
     },
   },
 ];

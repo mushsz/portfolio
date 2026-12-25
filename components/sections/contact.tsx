@@ -24,7 +24,7 @@ export function Contact() {
               Vamos conversar?
             </h2>
             <p className="depth mt-6 max-w-xl text-lg leading-relaxed text-pretty opacity-75 [--depth:20px]">
-              Para projetos de aplicações web, integração de IA ou automação de processos, envie uma mensagem por e-mail ou LinkedIn.
+              Conte o que hoje é feito à mão na sua empresa e eu respondo se dá para automatizar. Pode ser por e-mail ou LinkedIn.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-3">

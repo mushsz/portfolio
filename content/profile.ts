@@ -6,9 +6,9 @@ export const profile = {
   country: "Brasil",
   languages: ["Português (nativo)", "Inglês (avançado)"],
   // Hero headline and the paragraph under it.
-  headline: "Construo sistemas web de ponta a ponta.",
+  headline: "Sistemas, automações e sites que tiram trabalho manual da sua empresa.",
   intro:
-    "Hoje desenvolvo o HOF Hub, SaaS de gestão para clínicas de estética, na arcoHOF. Também crio sistemas e automações pela Aureon Studio, minha empresa.",
+    "Trabalho no desenvolvimento do HOF Hub, sistema de gestão em produção na arcoHOF. Pela Aureon Studio, minha empresa, crio sistemas e automações sob medida.",
   // Shown in the social preview image.
   status: "HOF Hub · arcoHOF",
   bio: [

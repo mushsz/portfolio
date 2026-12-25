@@ -25,7 +25,6 @@ Everything that changes over time lives in `content/` — no component needs to 
 
 - **Screenshots:** put the image (1600x900) in `public/work/` and point the project's `image` to it. Projects without one show their stack instead.
 - **Project links:** a link with an empty `href` stays hidden until you fill it in.
-- **Automations:** the third card in `content/services.ts` is generic on purpose — replace it with what was actually delivered.
 
 ## Environment (optional)
 
